@@ -11,7 +11,7 @@
 
 /* Shopee topbar */
 .topbar{
-    -fx-background-color: #ee4d2d;
+    -fx-background-color: #5F2EEA;
 }
 .topbar-title{
     -fx-text-fill: white;
@@ -50,11 +50,11 @@
     -fx-background-radius: 10;
     -fx-font-weight: 800;
     -fx-cursor: hand;
-    -fx-background-color: #ee4d2d;
+    -fx-background-color: #5F2EEA;
     -fx-text-fill: white;
 }
-.btn-primary:hover{ -fx-background-color: #ff5a3c; }
-.btn-primary:pressed{ -fx-background-color: #d84227; }
+.btn-primary:hover{ -fx-background-color: #4C23C7; }
+.btn-primary:pressed{ -fx-background-color: #3D1CA3; }
 
 .btn-secondary{
     -fx-pref-height: 38px;
@@ -62,8 +62,8 @@
     -fx-background-radius: 10;
     -fx-font-weight: 700;
     -fx-cursor: hand;
-    -fx-background-color: rgba(238,77,45,0.10);
-    -fx-text-fill: #ee4d2d;
+    -fx-background-color: #5F2EEA;
+    -fx-text-fill: white;
 }
 .btn-secondary:hover{
     -fx-background-color: rgba(238,77,45,0.16);

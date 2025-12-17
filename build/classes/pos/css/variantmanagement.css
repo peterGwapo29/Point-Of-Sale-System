@@ -1,5 +1,5 @@
 .vm-root{
-    -fx-background-color: #f5f5f5;
+    -fx-background-color: #F6F7FB;
     -fx-font-family: "Poppins","Inter","Segoe UI","Arial";
 }
 
@@ -36,7 +36,7 @@
     -fx-faint-focus-color: transparent;
 }
 .vm-field:focused{
-    -fx-border-color: #ee4d2d;
+    -fx-border-color: #5F2EEA;
 }
 
 .vm-check{
@@ -75,10 +75,11 @@
     -fx-cell-size: 40px;
 }
 .vm-table .table-row-cell:odd{ -fx-background-color: #fcfcfc; }
-.vm-table .table-row-cell:filled:hover{ -fx-background-color: #fff7f5; }
+.vm-table .table-row-cell:filled:hover{ -fx-background-color: #f0f2ff; }
+
 .vm-table .table-row-cell:filled:selected,
 .vm-table .table-row-cell:filled:selected:hover{
-    -fx-background-color: rgba(238,77,45,0.14);
+    -fx-background-color: rgba(95,46,234,0.14);
 }
 
 .vm-table .table-cell{
@@ -88,24 +89,25 @@
 
 /* Buttons */
 .vm-btn-primary{
-    -fx-background-color: #ee4d2d;
+    -fx-background-color: #5F2EEA;
     -fx-text-fill: white;
     -fx-font-weight: 900;
     -fx-background-radius: 10;
     -fx-cursor: hand;
     -fx-padding: 9 16 9 16;
 }
-.vm-btn-primary:hover{ -fx-background-color: #ff5a3c; }
+.vm-btn-primary:hover{ -fx-background-color: #4C23C7; }
+.vm-btn-primary:pressed{ -fx-background-color: #3D1CA3; }
 
 .vm-btn-secondary{
-    -fx-background-color: rgba(238,77,45,0.10);
-    -fx-text-fill: #ee4d2d;
+    -fx-background-color: rgba(95,46,234,0.12);
+    -fx-text-fill: #5F2EEA;
     -fx-font-weight: 900;
     -fx-background-radius: 10;
     -fx-cursor: hand;
     -fx-padding: 9 16 9 16;
 }
-.vm-btn-secondary:hover{ -fx-background-color: rgba(238,77,45,0.16); }
+.vm-btn-secondary:hover{ -fx-background-color: rgba(95,46,234,0.18); }
 
 .vm-btn-danger{
     -fx-background-color: rgba(239,68,68,0.14);

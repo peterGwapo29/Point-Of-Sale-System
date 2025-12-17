@@ -1,0 +1,42 @@
+/* ---------- COLORS ---------- */
+.root{
+    -fx-accent: #ee4d2d;
+    -fx-bg: #f5f5f5;
+    -fx-card: white;
+    -fx-text-main: #111827;
+    -fx-text-muted: rgba(17,24,39,0.65);
+}
+
+/* ---------- CARD ---------- */
+.card{
+    -fx-background-color: -fx-card;
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(0,0,0,0.06);
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 18, 0.18, 0, 4);
+}
+
+/* ---------- INPUT ---------- */
+.input{
+    -fx-background-color: white;
+    -fx-border-color: rgba(0,0,0,0.18);
+    -fx-border-radius: 10;
+    -fx-padding: 9 12;
+}
+.input:focused{
+    -fx-border-color: -fx-accent;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn-primary{
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: white;
+    -fx-font-weight: 900;
+    -fx-background-radius: 10;
+}
+.btn-primary:hover{ -fx-background-color: #ff5a3c; }
+
+.btn-secondary{
+    -fx-background-color: rgba(238,77,45,0.10);
+    -fx-text-fill: -fx-accent;
+}

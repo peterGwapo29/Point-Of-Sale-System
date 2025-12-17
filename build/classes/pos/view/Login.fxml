@@ -43,12 +43,6 @@
                 <VBox alignment="CENTER_LEFT" maxWidth="430" spacing="12" styleClass="promo-inner">
                     <Text styleClass="promo-title" text="Welcome Back!" />
                     <Text styleClass="promo-subtitle" text="Log in to manage sales, inventory, and customers quickly." />
-
-                    <HBox alignment="CENTER_LEFT" spacing="10">
-                        <Label styleClass="badge" text="Secure" />
-                        <Label styleClass="badge" text="Fast" />
-                        <Label styleClass="badge" text="Reliable" />
-                    </HBox>
                 </VBox>
             </StackPane>
 

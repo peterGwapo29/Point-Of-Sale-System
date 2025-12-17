@@ -1,171 +1,173 @@
+/* ---------- ROOT ---------- */
 .root{
     -fx-font-family: "Segoe UI", "Inter", "Arial";
-    -fx-background-color: #f5f5f5;
+    -fx-background-color: #f4f6fb;
 }
 
+/* ---------- LAYOUT ---------- */
 .content{
-    -fx-padding: 18;
+    -fx-padding: 20;
 }
 
-/* Topbar (Shopee-like) */
+/* ---------- HEADER BAR ---------- */
 .topbar{
-    -fx-background-color: #ee4d2d;
-    -fx-background-radius: 12;
-    -fx-padding: 12 14 12 14;
+    -fx-background-color: linear-gradient(
+        to right,
+        #1a73e8,
+        #00bcd4
+    );
+    -fx-background-radius: 14;
+    -fx-padding: 14 18;
 }
+
 .title{
     -fx-text-fill: white;
-    -fx-font-size: 20px;
-    -fx-font-weight: 800;
+    -fx-font-size: 18px;
+    -fx-font-weight: 900;
 }
+
 .btn-topbar{
-    -fx-background-color: rgba(255,255,255,0.18);
+    -fx-background-color: rgba(255,255,255,0.20);
     -fx-text-fill: white;
     -fx-font-weight: 800;
-    -fx-background-radius: 10;
+    -fx-background-radius: 20;
+    -fx-padding: 8 18;
     -fx-cursor: hand;
-    -fx-padding: 8 14 8 14;
 }
-.btn-topbar:hover{ -fx-background-color: rgba(255,255,255,0.26); }
+.btn-topbar:hover{
+    -fx-background-color: rgba(255,255,255,0.30);
+}
 
-/* Panels (cards) */
+/* ---------- PANELS ---------- */
 .panel{
     -fx-background-color: white;
-    -fx-background-radius: 12;
-    -fx-padding: 14;
-    -fx-border-color: rgba(0,0,0,0.06);
-    -fx-border-radius: 12;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 18, 0.18, 0, 4);
+    -fx-background-radius: 14;
+    -fx-padding: 16;
+    -fx-border-color: rgba(0,0,0,0.05);
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 14, 0.15, 0, 4);
 }
 
 .section-title{
-    -fx-text-fill: #111827;
-    -fx-font-size: 14px;
-    -fx-font-weight: 800;
-}
-
-/* Summary card */
-.summary{
-    -fx-background-color: #fff7f5;
-    -fx-background-radius: 12;
-    -fx-padding: 12;
-    -fx-border-color: rgba(238,77,45,0.18);
-    -fx-border-radius: 12;
-}
-
-.muted{
-    -fx-text-fill: rgba(17,24,39,0.70);
-}
-.value{
-    -fx-text-fill: #111827;
-    -fx-font-weight: 800;
-}
-.total{
-    -fx-text-fill: #ee4d2d;
-    -fx-font-size: 20px;
+    -fx-text-fill: #1f2937;
+    -fx-font-size: 13px;
     -fx-font-weight: 900;
 }
 
-/* Inputs */
-.field, .combo-box{
+/* ---------- INPUTS ---------- */
+.field{
     -fx-background-color: white;
-    -fx-background-radius: 8;
     -fx-border-color: rgba(0,0,0,0.18);
-    -fx-border-radius: 8;
-    -fx-padding: 9 12 9 12;
-    -fx-text-fill: #111827;
-    -fx-prompt-text-fill: rgba(17,24,39,0.45);
-    -fx-focus-color: transparent;
-    -fx-faint-focus-color: transparent;
-}
-.field:focused, .combo-box:focused{
-    -fx-border-color: #ee4d2d;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 9 12;
+    -fx-text-fill: #1f2937;
+    -fx-prompt-text-fill: rgba(31,41,55,0.45);
 }
 
-/* Primary button */
+.field:focused{
+    -fx-border-color: #1a73e8;
+}
+
+/* ---------- PRIMARY BUTTON ---------- */
 .btn-primary{
-    -fx-background-color: #ee4d2d;
+    -fx-background-color: linear-gradient(
+        to right,
+        #1a73e8,
+        #00bcd4
+    );
     -fx-text-fill: white;
     -fx-font-weight: 900;
-    -fx-background-radius: 10;
+    -fx-background-radius: 22;
     -fx-cursor: hand;
 }
-.btn-primary:hover{ -fx-background-color: #ff5a3c; }
-.btn-primary:pressed{ -fx-background-color: #d84227; }
 
-/* SplitPane */
+.btn-primary:hover{
+    -fx-opacity: 0.92;
+}
+
+/* ---------- SPLITPANE ---------- */
 .splitpane{
     -fx-background-color: transparent;
 }
 .splitpane > .split-pane-divider{
-    -fx-background-color: rgba(0,0,0,0.06);
-    -fx-padding: 0 1 0 1;
+    -fx-background-color: rgba(0,0,0,0.08);
+    -fx-padding: 0 1;
 }
 
-/* Table */
+/* ---------- TABLE ---------- */
 .table{
     -fx-background-color: transparent;
-    -fx-border-color: rgba(0,0,0,0.08);
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
+    -fx-border-color: rgba(0,0,0,0.06);
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
 }
 
 .table .column-header-background{
-    -fx-background-color: #f9fafb;
-    -fx-background-radius: 10 10 0 0;
+    -fx-background-color: #f0f3f9;
     -fx-padding: 6;
 }
-.table .column-header, .table .filler{
-    -fx-background-color: transparent;
-}
+
 .table .column-header .label{
-    -fx-text-fill: rgba(17,24,39,0.82);
+    -fx-text-fill: #374151;
     -fx-font-weight: 800;
 }
 
 .table .table-row-cell{
     -fx-background-color: white;
-    -fx-border-color: transparent;
 }
 .table .table-row-cell:odd{
-    -fx-background-color: #fcfcfc;
+    -fx-background-color: #fafbff;
 }
 .table .table-row-cell:selected{
-    -fx-background-color: rgba(238,77,45,0.12);
+    -fx-background-color: rgba(26,115,232,0.15);
 }
 
 .table .table-cell{
-    -fx-text-fill: rgba(17,24,39,0.88);
-    -fx-border-color: transparent;
-    -fx-padding: 10 8 10 8;
+    -fx-text-fill: #1f2937;
+    -fx-padding: 10 8;
 }
 
-/* Scrollbar */
-.scroll-bar:vertical, .scroll-bar:horizontal{
-    -fx-background-color: transparent;
-}
-.scroll-bar .thumb{
-    -fx-background-color: rgba(0,0,0,0.18);
-    -fx-background-radius: 10;
+/* ---------- SUMMARY ---------- */
+.summary{
+    -fx-background-color: #f0f7ff;
+    -fx-background-radius: 14;
+    -fx-padding: 14;
+    -fx-border-color: rgba(26,115,232,0.20);
+    -fx-border-radius: 14;
 }
 
-/* Your existing table action styles still work if you add these classes on buttons in cells */
+.muted{
+    -fx-text-fill: #6b7280;
+}
+
+.value{
+    -fx-text-fill: #1f2937;
+    -fx-font-weight: 800;
+}
+
+.total{
+    -fx-text-fill: #1a73e8;
+    -fx-font-size: 20px;
+    -fx-font-weight: 900;
+}
+
+/* ---------- TABLE ACTION BUTTONS ---------- */
 .table-action-add{
-    -fx-background-color: #ee4d2d;
+    -fx-background-color: #1a73e8;
     -fx-text-fill: white;
     -fx-font-weight: 900;
-    -fx-background-radius: 8;
-    -fx-padding: 6 10 6 10;
-    -fx-cursor: hand;
+    -fx-background-radius: 16;
+    -fx-padding: 6 12;
 }
-.table-action-add:hover{ -fx-background-color: #ff5a3c; }
+.table-action-add:hover{
+    -fx-background-color: #1558b0;
+}
 
 .table-action-remove{
     -fx-background-color: rgba(0,0,0,0.06);
-    -fx-text-fill: #111827;
+    -fx-text-fill: #1f2937;
     -fx-font-weight: 800;
-    -fx-background-radius: 8;
-    -fx-padding: 6 10 6 10;
-    -fx-cursor: hand;
+    -fx-background-radius: 16;
+    -fx-padding: 6 12;
 }
-.table-action-remove:hover{ -fx-background-color: rgba(0,0,0,0.10); }

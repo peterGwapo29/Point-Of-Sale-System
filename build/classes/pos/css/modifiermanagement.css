@@ -89,14 +89,14 @@
 
 /* Buttons */
 .mm-btn-primary{
-    -fx-background-color: #ee4d2d;
+    -fx-background-color: #5F2EEA;
     -fx-text-fill: white;
     -fx-font-weight: 900;
     -fx-background-radius: 10;
     -fx-cursor: hand;
     -fx-padding: 9 16 9 16;
 }
-.mm-btn-primary:hover{ -fx-background-color: #ff5a3c; }
+.mm-btn-primary:hover{ -fx-background-color: #4C23C7; }
 
 .mm-btn-secondary{
     -fx-background-color: rgba(238,77,45,0.10);
