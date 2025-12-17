@@ -1,16 +1,12 @@
 .page-root{
-    -fx-background-color: #f5f5f5;
+    -fx-background-color: #f6f5fb;
     -fx-font-family: "Poppins","Inter","Segoe UI","Arial";
 }
 
-/* sidebar host (your sidebar fxml will be loaded inside) */
-.sidebar-host{
-    -fx-background-color: transparent;
-}
+.sidebar-host{ -fx-background-color: transparent; }
 
-/* Shopee topbar */
 .topbar{
-    -fx-background-color: #5F2EEA;
+    -fx-background-color: linear-gradient(to right, #7C3AED, #A855F7);
 }
 .topbar-title{
     -fx-text-fill: white;
@@ -18,42 +14,34 @@
     -fx-font-weight: 900;
 }
 
-/* Main card */
 .card{
     -fx-background-color: white;
-    -fx-background-radius: 12;
-    -fx-border-color: rgba(0,0,0,0.06);
-    -fx-border-radius: 12;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 18, 0.18, 0, 4);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(17,24,39,0.10);
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(17,24,39,0.10), 18, 0.16, 0, 4);
 }
 
-/* Filters row */
-.filters{
-    -fx-background-color: transparent;
-}
+.filters{ -fx-background-color: transparent; }
 
 .muted{
     -fx-text-fill: rgba(17,24,39,0.65);
     -fx-font-weight: 700;
 }
 
-/* DatePicker - basic styling */
-.picker{
-    -fx-pref-height: 38px;
-}
+.picker{ -fx-pref-height: 38px; }
 
-/* Buttons */
 .btn-primary{
     -fx-pref-height: 38px;
     -fx-padding: 0 14 0 14;
     -fx-background-radius: 10;
     -fx-font-weight: 900;
     -fx-cursor: hand;
-    -fx-background-color: #5F2EEA;
+    -fx-background-color: #7C3AED;
     -fx-text-fill: white;
 }
-.btn-primary:hover{ -fx-background-color: #4C23C7; }
-.btn-primary:pressed{ -fx-background-color: #3D1CA3; }
+.btn-primary:hover{ -fx-background-color: #6D28D9; }
+.btn-primary:pressed{ -fx-background-color: #5B21B6; }
 
 .btn-secondary{
     -fx-pref-height: 38px;
@@ -61,28 +49,27 @@
     -fx-background-radius: 10;
     -fx-font-weight: 800;
     -fx-cursor: hand;
-    -fx-background-color: rgba(238,77,45,0.10);
-    -fx-text-fill: #ee4d2d;
+    -fx-background-color: rgba(124,58,237,0.10);
+    -fx-text-fill: #7C3AED;
 }
-.btn-secondary:hover{ -fx-background-color: rgba(238,77,45,0.16); }
+.btn-secondary:hover{ -fx-background-color: rgba(124,58,237,0.16); }
 
-/* Table */
 .data-table{
     -fx-background-color: transparent;
-    -fx-border-color: rgba(0,0,0,0.08);
+    -fx-border-color: rgba(17,24,39,0.10);
     -fx-border-radius: 10;
     -fx-background-radius: 10;
     -fx-table-cell-border-color: transparent;
 }
 
 .data-table .column-header-background{
-    -fx-background-color: #f9fafb;
+    -fx-background-color: #f7f7ff;
     -fx-background-radius: 10 10 0 0;
     -fx-padding: 6;
 }
 .data-table .column-header, .data-table .filler{
     -fx-background-color: transparent;
-    -fx-border-color: rgba(0,0,0,0.08);
+    -fx-border-color: rgba(17,24,39,0.10);
     -fx-border-width: 0 0 1 0;
 }
 .data-table .column-header .label{
@@ -92,51 +79,45 @@
 
 .data-table .table-row-cell{
     -fx-background-color: white;
-    -fx-border-color: rgba(0,0,0,0.06);
+    -fx-border-color: rgba(17,24,39,0.06);
     -fx-border-width: 0 0 1 0;
     -fx-cell-size: 42px;
 }
-.data-table .table-row-cell:odd{ -fx-background-color: #fcfcfc; }
-.data-table .table-row-cell:filled:hover{ -fx-background-color: #fff7f5; }
+.data-table .table-row-cell:odd{ -fx-background-color: #fcfcff; }
+.data-table .table-row-cell:filled:hover{ -fx-background-color: #f5f3ff; }
 .data-table .table-row-cell:filled:selected,
 .data-table .table-row-cell:filled:selected:hover{
-    -fx-background-color: rgba(238,77,45,0.14);
+    -fx-background-color: rgba(124,58,237,0.14);
 }
 
 .data-table .table-cell{
-    -fx-text-fill: rgba(17,24,39,0.90);
+    -fx-text-fill: rgba(17,24,39,0.92);
     -fx-padding: 0 10 0 10;
 }
 
-/* Summary chips */
-.summary{
-    -fx-background-color: transparent;
-}
+.summary{ -fx-background-color: transparent; }
 
 .chip{
-    -fx-background-color: #f9fafb;
+    -fx-background-color: #f7f7ff;
     -fx-background-radius: 999;
     -fx-padding: 8 12 8 12;
-    -fx-border-color: rgba(0,0,0,0.08);
+    -fx-border-color: rgba(17,24,39,0.10);
     -fx-border-radius: 999;
 }
-
 .chip-accent{
-    -fx-background-color: rgba(238,77,45,0.10);
-    -fx-border-color: rgba(238,77,45,0.18);
+    -fx-background-color: rgba(124,58,237,0.10);
+    -fx-border-color: rgba(124,58,237,0.18);
 }
 
 .chip-label{
     -fx-text-fill: rgba(17,24,39,0.65);
     -fx-font-weight: 800;
 }
-
 .chip-value{
     -fx-text-fill: #111827;
     -fx-font-weight: 900;
 }
-
 .chip-value-accent{
-    -fx-text-fill: #ee4d2d;
+    -fx-text-fill: #7C3AED;
     -fx-font-weight: 900;
 }

@@ -2,71 +2,78 @@ package pos.controller;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.net.URL;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.time.LocalDate;
-
-import java.net.URL;
+import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 
+import javafx.application.Platform;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import pos.model.DBconnection;
 import pos.util.AlertUtil;
 import session.UserSession;
 
-import javafx.application.Platform;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.HBox;
-
 public class DashboardController implements Initializable {
 
+    // Header
     @FXML private Label adminName;
     @FXML private Label roleText;
 
+    // Layout
     @FXML private AnchorPane sidebarContainer;
     @FXML private AnchorPane rootPane;
     @FXML private AnchorPane contentArea;
 
-    // Overview card values
+    // Overview cards
     @FXML private Label lblTotalSalesToday;
     @FXML private Label lblSalesVsYesterday;
     @FXML private Label lblTransactionsToday;
     @FXML private Label lblItemsSoldToday;
     @FXML private Label lblLowStockCount;
 
-    // Quick action cards
-    @FXML private VBox cardNewTransaction;
-    @FXML private VBox cardAddProduct;
-    @FXML private VBox cardViewReports;
-    @FXML private VBox cardLowStockList;
+    // Bottom table
+    @FXML private TableView<RecentTxnRow> tblRecent;
+    @FXML private TableColumn<RecentTxnRow, String> colDate;
+    @FXML private TableColumn<RecentTxnRow, String> colReceipt;
+    @FXML private TableColumn<RecentTxnRow, Integer> colItems;
+    @FXML private TableColumn<RecentTxnRow, String> colTotal;
 
     private Connection conn;
-    @FXML
-    private VBox boxTopProducts;
-    @FXML
-    private VBox boxAlerts;
+
+    private static final DateTimeFormatter DT_FORMAT =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         conn = DBconnection.getConnection();
 
         loadSidebar();
+
         adminName.setText(UserSession.getEmail());
         roleText.setText(UserSession.getRole());
 
-        wireQuickActions();
+        setupRecentTable();
+
         refreshDashboard();
+        wireShortcuts();
     }
 
     private void loadSidebar() {
@@ -74,45 +81,51 @@ public class DashboardController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/pos/sidebar/sidebar.fxml"));
             AnchorPane sidebar = loader.load();
             sidebarContainer.getChildren().setAll(sidebar);
+
+            AnchorPane.setTopAnchor(sidebar, 0.0);
+            AnchorPane.setBottomAnchor(sidebar, 0.0);
+            AnchorPane.setLeftAnchor(sidebar, 0.0);
+            AnchorPane.setRightAnchor(sidebar, 0.0);
+
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
+    private void setupRecentTable() {
+        if (tblRecent == null) return;
+
+        colDate.setCellValueFactory(d -> d.getValue().dateTimeProperty());
+        colReceipt.setCellValueFactory(d -> d.getValue().receiptNoProperty());
+        colItems.setCellValueFactory(d -> d.getValue().itemsProperty().asObject());
+        colTotal.setCellValueFactory(d -> d.getValue().totalProperty());
+
+        tblRecent.setItems(FXCollections.observableArrayList());
+    }
+
     private void refreshDashboard() {
         loadOverviewCards();
-        loadTopSellingProductsToday(4);
-        loadAlertsToday();
-        wireQuickActions();
-        wireShortcuts();
+        loadRecentTransactions(20);
     }
 
     private void loadOverviewCards() {
         try {
-            BigDecimal todaySales = getSalesTotal(LocalDate.now());
-            BigDecimal yesterdaySales = getSalesTotal(LocalDate.now().minusDays(1));
+            LocalDate today = LocalDate.now();
+            LocalDate yesterday = today.minusDays(1);
 
-            int txnToday = getTransactionCount(LocalDate.now());
-            int itemsToday = getItemsSold(LocalDate.now());
+            BigDecimal todaySales = getSalesTotal(today);
+            BigDecimal yesterdaySales = getSalesTotal(yesterday);
+
+            int txnToday = getTransactionCount(today);
+            int itemsToday = getItemsSold(today);
             int lowStock = getLowStockCount();
 
-            lblTotalSalesToday.setText("₱ " + todaySales.setScale(2));
+            lblTotalSalesToday.setText("₱ " + money(todaySales));
             lblTransactionsToday.setText(String.valueOf(txnToday));
             lblItemsSoldToday.setText(String.valueOf(itemsToday));
             lblLowStockCount.setText(String.valueOf(lowStock));
 
-            // percent vs yesterday
-            String pctText;
-            if (yesterdaySales.compareTo(BigDecimal.ZERO) == 0) {
-                pctText = todaySales.compareTo(BigDecimal.ZERO) == 0 ? "+0% vs yesterday" : "+100% vs yesterday";
-            } else {
-                BigDecimal diff = todaySales.subtract(yesterdaySales);
-                BigDecimal pct = diff.multiply(BigDecimal.valueOf(100))
-                        .divide(yesterdaySales, 2, java.math.RoundingMode.HALF_UP);
-                String sign = pct.compareTo(BigDecimal.ZERO) >= 0 ? "+" : "";
-                pctText = sign + pct + "% vs yesterday";
-            }
-            lblSalesVsYesterday.setText(pctText);
+            lblSalesVsYesterday.setText(calcVsYesterdayText(todaySales, yesterdaySales));
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -120,6 +133,51 @@ public class DashboardController implements Initializable {
         }
     }
 
+    // ---------- Recent Transactions ----------
+    private void loadRecentTransactions(int limit) {
+        if (tblRecent == null) return;
+
+        ObservableList<RecentTxnRow> rows = FXCollections.observableArrayList();
+
+        // Groups lines by receiptNo, uses MIN(createdAt) as receipt time
+        String sql =
+            "SELECT MIN(createdAt) AS createdAt, receiptNo, " +
+            "       COALESCE(SUM(quantity),0) AS items, " +
+            "       COALESCE(SUM(total),0) AS total " +
+            "FROM sale " +
+            "GROUP BY receiptNo " +
+            "ORDER BY createdAt DESC " +
+            "LIMIT ?";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, limit);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    String createdAt = rs.getString("createdAt");
+                    String receipt = rs.getString("receiptNo");
+                    int items = rs.getInt("items");
+
+                    BigDecimal total = rs.getBigDecimal("total");
+                    if (total == null) total = BigDecimal.ZERO;
+
+                    rows.add(new RecentTxnRow(
+                            createdAt == null ? "-" : createdAt,
+                            receipt == null ? "-" : receipt,
+                            items,
+                            "₱ " + money(total)
+                    ));
+                }
+            }
+
+            tblRecent.setItems(rows);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    // ---------- Queries ----------
     private BigDecimal getSalesTotal(LocalDate date) throws Exception {
         String sql =
             "SELECT COALESCE(SUM(total),0) AS totalSales " +
@@ -129,14 +187,16 @@ public class DashboardController implements Initializable {
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setDate(1, java.sql.Date.valueOf(date));
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) return rs.getBigDecimal("totalSales");
+                if (rs.next()) {
+                    BigDecimal v = rs.getBigDecimal("totalSales");
+                    return v != null ? v : BigDecimal.ZERO;
+                }
             }
         }
         return BigDecimal.ZERO;
     }
 
     private int getTransactionCount(LocalDate date) throws Exception {
-        // you insert multiple rows per receiptNo, so count DISTINCT receiptNo
         String sql =
             "SELECT COUNT(DISTINCT receiptNo) AS txnCount " +
             "FROM sale " +
@@ -145,10 +205,9 @@ public class DashboardController implements Initializable {
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setDate(1, java.sql.Date.valueOf(date));
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) return rs.getInt("txnCount");
+                return rs.next() ? rs.getInt("txnCount") : 0;
             }
         }
-        return 0;
     }
 
     private int getItemsSold(LocalDate date) throws Exception {
@@ -160,10 +219,9 @@ public class DashboardController implements Initializable {
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setDate(1, java.sql.Date.valueOf(date));
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) return rs.getInt("itemsSold");
+                return rs.next() ? rs.getInt("itemsSold") : 0;
             }
         }
-        return 0;
     }
 
     private int getLowStockCount() throws Exception {
@@ -174,18 +232,33 @@ public class DashboardController implements Initializable {
 
         try (PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
-            if (rs.next()) return rs.getInt("lowStock");
+            return rs.next() ? rs.getInt("lowStock") : 0;
         }
-        return 0;
     }
 
-    private void wireQuickActions() {
-        makeClickable(cardNewTransaction, () -> openWindow("/pos/view/Transaction.fxml", "Transaction"));
-        makeClickable(cardAddProduct, () -> openWindow("/pos/view/Product.fxml", "Products"));
-        makeClickable(cardViewReports, () -> openWindow("/pos/view/Reports.fxml", "Reports"));
-        makeClickable(cardLowStockList, () -> openWindow("/pos/view/Product.fxml", "Products (Low Stock)"));
+    // ---------- Helpers ----------
+    private String money(BigDecimal amount) {
+        if (amount == null) amount = BigDecimal.ZERO;
+        return amount.setScale(2, RoundingMode.HALF_UP).toPlainString();
     }
 
+    private String calcVsYesterdayText(BigDecimal today, BigDecimal yesterday) {
+        if (today == null) today = BigDecimal.ZERO;
+        if (yesterday == null) yesterday = BigDecimal.ZERO;
+
+        if (yesterday.compareTo(BigDecimal.ZERO) == 0) {
+            return (today.compareTo(BigDecimal.ZERO) == 0) ? "+0% vs yesterday" : "+100% vs yesterday";
+        }
+
+        BigDecimal diff = today.subtract(yesterday);
+        BigDecimal pct = diff.multiply(BigDecimal.valueOf(100))
+                             .divide(yesterday, 2, RoundingMode.HALF_UP);
+
+        String sign = pct.compareTo(BigDecimal.ZERO) >= 0 ? "+" : "";
+        return sign + pct.toPlainString() + "% vs yesterday";
+    }
+
+    // ---------- Shortcuts ----------
     private void openWindow(String fxml, String title) {
         try {
             Parent root = FXMLLoader.load(getClass().getResource(fxml));
@@ -198,162 +271,45 @@ public class DashboardController implements Initializable {
             AlertUtil.error("Navigation Error", "Cannot open: " + title + "\n" + e.getMessage());
         }
     }
-    
-    private void loadTopSellingProductsToday(int limit) {
-    if (boxTopProducts == null) return;
-    boxTopProducts.getChildren().clear();
 
-    String sql =
-        "SELECT p.name, COALESCE(SUM(s.quantity),0) AS sold " +
-        "FROM sale s " +
-        "JOIN product p ON p.id = s.productId " +
-        "WHERE DATE(s.createdAt)=CURDATE() " +
-        "GROUP BY p.id, p.name " +
-        "ORDER BY sold DESC " +
-        "LIMIT ?";
+    private void wireShortcuts() {
+        Platform.runLater(() -> {
+            if (rootPane == null || rootPane.getScene() == null) return;
 
-    try (PreparedStatement ps = conn.prepareStatement(sql)) {
-        ps.setInt(1, limit);
-        try (ResultSet rs = ps.executeQuery()) {
-            int rank = 1;
-            boolean any = false;
+            rootPane.getScene().getAccelerators().put(
+                new javafx.scene.input.KeyCodeCombination(javafx.scene.input.KeyCode.F1),
+                () -> openWindow("/pos/view/Transaction.fxml", "Transaction")
+            );
 
-            while (rs.next()) {
-                any = true;
-                String name = rs.getString("name");
-                int sold = rs.getInt("sold");
+            rootPane.getScene().getAccelerators().put(
+                new javafx.scene.input.KeyCodeCombination(javafx.scene.input.KeyCode.F2),
+                () -> openWindow("/pos/view/Product.fxml", "Products")
+            );
 
-                HBox row = new HBox();
-                row.getStyleClass().add("list-row");
+            rootPane.getScene().getAccelerators().put(
+                new javafx.scene.input.KeyCodeCombination(javafx.scene.input.KeyCode.F3),
+                () -> openWindow("/pos/view/Reports.fxml", "Reports")
+            );
+        });
+    }
 
-                Label left = new Label(rank + ". " + name);
-                left.getStyleClass().add("list-left");
+    // ---------- Table Row Model ----------
+    public static class RecentTxnRow {
+        private final SimpleStringProperty dateTime = new SimpleStringProperty("-");
+        private final SimpleStringProperty receiptNo = new SimpleStringProperty("-");
+        private final SimpleIntegerProperty items = new SimpleIntegerProperty(0);
+        private final SimpleStringProperty total = new SimpleStringProperty("₱ 0.00");
 
-                Region spacer = new Region();
-                HBox.setHgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
-
-                Label right = new Label(sold + " sold");
-                right.getStyleClass().add("list-right");
-
-                row.getChildren().addAll(left, spacer, right);
-                boxTopProducts.getChildren().add(row);
-                rank++;
-            }
-
-            if (!any) {
-                Label none = new Label("No sales yet today.");
-                none.getStyleClass().add("card-sub");
-                boxTopProducts.getChildren().add(none);
-            }
+        public RecentTxnRow(String dateTime, String receiptNo, int items, String total) {
+            this.dateTime.set(dateTime);
+            this.receiptNo.set(receiptNo);
+            this.items.set(items);
+            this.total.set(total);
         }
-    } catch (Exception e) {
-        e.printStackTrace();
+
+        public SimpleStringProperty dateTimeProperty() { return dateTime; }
+        public SimpleStringProperty receiptNoProperty() { return receiptNo; }
+        public SimpleIntegerProperty itemsProperty() { return items; }
+        public SimpleStringProperty totalProperty() { return total; }
     }
-}
-
-private void loadAlertsToday() {
-    if (boxAlerts == null) return;
-    boxAlerts.getChildren().clear();
-
-    try {
-        int lowStock = getLowStockCount(); // you already have this method
-        int outOfStock = getOutOfStockCount();
-        int missingBarcode = getMissingBarcodeCount();
-        int inactiveCount = getInactiveProductCount();
-
-        boxAlerts.getChildren().add(alertRow("Low stock:", lowStock + " items below minimum"));
-        boxAlerts.getChildren().add(alertRow("Out of stock:", outOfStock + " items"));
-        boxAlerts.getChildren().add(alertRow("Missing barcode:", missingBarcode + " products"));
-        boxAlerts.getChildren().add(alertRow("Inactive:", inactiveCount + " products"));
-
-    } catch (Exception e) {
-        e.printStackTrace();
-    }
-}
-
-private HBox alertRow(String label, String value) {
-    HBox row = new HBox(8);
-    row.getStyleClass().add("alert-row");
-
-    Label l = new Label(label);
-    l.getStyleClass().add("alert-label");
-
-    Label v = new Label(value);
-    v.getStyleClass().add("alert-value");
-
-    row.getChildren().addAll(l, v);
-    return row;
-}
-
-private int getOutOfStockCount() throws Exception {
-    String sql = "SELECT COUNT(*) AS c FROM product WHERE isActive=1 AND currentStock <= 0";
-    try (PreparedStatement ps = conn.prepareStatement(sql);
-         ResultSet rs = ps.executeQuery()) {
-        return rs.next() ? rs.getInt("c") : 0;
-    }
-}
-
-private int getMissingBarcodeCount() throws Exception {
-    String sql = "SELECT COUNT(*) AS c FROM product WHERE isActive=1 AND (barcode IS NULL OR TRIM(barcode)='')";
-    try (PreparedStatement ps = conn.prepareStatement(sql);
-         ResultSet rs = ps.executeQuery()) {
-        return rs.next() ? rs.getInt("c") : 0;
-    }
-}
-
-private int getInactiveProductCount() throws Exception {
-    String sql = "SELECT COUNT(*) AS c FROM product WHERE isActive=0";
-    try (PreparedStatement ps = conn.prepareStatement(sql);
-         ResultSet rs = ps.executeQuery()) {
-        return rs.next() ? rs.getInt("c") : 0;
-    }
-}
-
-private void makeClickable(VBox card, Runnable action) {
-    if (card == null) return;
-    card.setCursor(Cursor.HAND);
-    card.setOnMouseClicked(e -> action.run());
-}
-
-private interface ControllerHook { void apply(Object controller); }
-
-private void openWindow(String fxml, String title, ControllerHook hook) {
-    try {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
-        Parent root = loader.load();
-
-        Object controller = loader.getController();
-        if (hook != null) hook.apply(controller);
-
-        Stage stage = new Stage();
-        stage.setTitle(title);
-        stage.setScene(new Scene(root));
-        stage.show();
-    } catch (Exception e) {
-        e.printStackTrace();
-        AlertUtil.error("Navigation Error", "Cannot open: " + title + "\n" + e.getMessage());
-    }
-}
-
-private void wireShortcuts() {
-    Platform.runLater(() -> {
-        if (rootPane == null || rootPane.getScene() == null) return;
-
-        rootPane.getScene().getAccelerators().put(
-            new javafx.scene.input.KeyCodeCombination(javafx.scene.input.KeyCode.F1),
-            () -> openWindow("/pos/view/Transaction.fxml", "Transaction", null)
-        );
-
-        rootPane.getScene().getAccelerators().put(
-            new javafx.scene.input.KeyCodeCombination(javafx.scene.input.KeyCode.F2),
-            () -> openWindow("/pos/view/Product.fxml", "Products", null)
-        );
-
-        rootPane.getScene().getAccelerators().put(
-            new javafx.scene.input.KeyCodeCombination(javafx.scene.input.KeyCode.F3),
-            () -> openWindow("/pos/view/Reports.fxml", "Reports", null)
-        );
-    });
-}
-
 }

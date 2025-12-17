@@ -73,10 +73,7 @@
 
                     
 
-                    <HBox alignment="CENTER_LEFT">
-   
-                       <Text styleClass="fineprint" text="By logging in, you agree to our Terms &amp; Privacy Policy." />
-                        <Region HBox.hgrow="ALWAYS" />
+                    <HBox alignment="CENTER">
                         <!-- IMPORTANT: fx:id signupLink unchanged -->
                         <Hyperlink fx:id="signupLink" onAction="#handleSignupLink" styleClass="link-strong" text="Sign up" />
                     </HBox>

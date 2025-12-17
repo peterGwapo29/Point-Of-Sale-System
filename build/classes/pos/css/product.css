@@ -1,6 +1,5 @@
-/* ---------- Base ---------- */
 .page-root{
-    -fx-background-color: #f5f5f5;
+    -fx-background-color: #f6f5fb;
     -fx-font-family: "Poppins","Inter","Segoe UI","Arial";
 }
 
@@ -9,9 +8,9 @@
     -fx-background-color: #ffffff;
 }
 
-/* Shopee topbar */
+/* Topbar */
 .topbar{
-    -fx-background-color: #5F2EEA;
+    -fx-background-color: linear-gradient(to right, #7C3AED, #A855F7);
 }
 .topbar-title{
     -fx-text-fill: white;
@@ -19,42 +18,36 @@
     -fx-font-weight: 900;
 }
 
-/* Card container */
 .card{
     -fx-background-color: white;
-    -fx-background-radius: 12;
-    -fx-border-color: rgba(0,0,0,0.06);
-    -fx-border-radius: 12;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 18, 0.18, 0, 4);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(17,24,39,0.10);
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(17,24,39,0.10), 18, 0.16, 0, 4);
 }
 
-/* Toolbar */
-.toolbar{
-    -fx-background-color: transparent;
-}
+.toolbar{ -fx-background-color: transparent; }
 
-/* ComboBox (now works because we added styleClass="combo") */
 .combo{
     -fx-pref-height: 38px;
     -fx-background-radius: 10;
     -fx-border-radius: 10;
-    -fx-border-color: rgba(0,0,0,0.18);
+    -fx-border-color: rgba(17,24,39,0.16);
     -fx-background-color: white;
     -fx-padding: 0 8 0 8;
 }
 
-/* Buttons */
 .btn-primary{
     -fx-pref-height: 38px;
     -fx-padding: 0 14 0 14;
     -fx-background-radius: 10;
     -fx-font-weight: 800;
     -fx-cursor: hand;
-    -fx-background-color: #5F2EEA;
+    -fx-background-color: #7C3AED;
     -fx-text-fill: white;
 }
-.btn-primary:hover{ -fx-background-color: #4C23C7; }
-.btn-primary:pressed{ -fx-background-color: #3D1CA3; }
+.btn-primary:hover{ -fx-background-color: #6D28D9; }
+.btn-primary:pressed{ -fx-background-color: #5B21B6; }
 
 .btn-secondary{
     -fx-pref-height: 38px;
@@ -62,12 +55,10 @@
     -fx-background-radius: 10;
     -fx-font-weight: 700;
     -fx-cursor: hand;
-    -fx-background-color: #5F2EEA;
-    -fx-text-fill: white;
+    -fx-background-color: rgba(124,58,237,0.10);
+    -fx-text-fill: #7C3AED;
 }
-.btn-secondary:hover{
-    -fx-background-color: rgba(238,77,45,0.16);
-}
+.btn-secondary:hover{ -fx-background-color: rgba(124,58,237,0.16); }
 
 .btn-danger{
     -fx-pref-height: 38px;
@@ -80,24 +71,22 @@
 }
 .btn-danger:hover{ -fx-background-color: rgba(239,68,68,0.22); }
 
-/* ---------- TableView ---------- */
 .data-table{
     -fx-background-color: transparent;
-    -fx-border-color: rgba(0,0,0,0.08);
+    -fx-border-color: rgba(17,24,39,0.10);
     -fx-border-radius: 10;
     -fx-background-radius: 10;
     -fx-table-cell-border-color: transparent;
 }
 
-/* Header */
 .data-table .column-header-background{
-    -fx-background-color: #f9fafb;
+    -fx-background-color: #f7f7ff;
     -fx-background-radius: 10 10 0 0;
     -fx-padding: 6;
 }
 .data-table .column-header, .data-table .filler{
     -fx-background-color: transparent;
-    -fx-border-color: rgba(0,0,0,0.08);
+    -fx-border-color: rgba(17,24,39,0.10);
     -fx-border-width: 0 0 1 0;
 }
 .data-table .column-header .label{
@@ -105,33 +94,26 @@
     -fx-font-weight: 900;
 }
 
-/* Rows */
 .data-table .table-row-cell{
     -fx-background-color: white;
-    -fx-border-color: rgba(0,0,0,0.06);
+    -fx-border-color: rgba(17,24,39,0.06);
     -fx-border-width: 0 0 1 0;
     -fx-cell-size: 42px;
 }
-.data-table .table-row-cell:odd{
-    -fx-background-color: #fcfcfc;
-}
-.data-table .table-row-cell:filled:hover{
-    -fx-background-color: #fff7f5;
-}
+.data-table .table-row-cell:odd{ -fx-background-color: #fcfcff; }
+.data-table .table-row-cell:filled:hover{ -fx-background-color: #f5f3ff; }
 .data-table .table-row-cell:filled:selected,
 .data-table .table-row-cell:filled:selected:hover{
-    -fx-background-color: rgba(238,77,45,0.14);
+    -fx-background-color: rgba(124,58,237,0.14);
 }
 
-/* Cells */
 .data-table .table-cell{
-    -fx-text-fill: rgba(17,24,39,0.90);
+    -fx-text-fill: rgba(17,24,39,0.92);
     -fx-padding: 0 10 0 10;
 }
 
-/* Scrollbar */
 .scroll-bar:vertical, .scroll-bar:horizontal{ -fx-background-color: transparent; }
 .scroll-bar .thumb{
-    -fx-background-color: rgba(0,0,0,0.18);
+    -fx-background-color: rgba(17,24,39,0.18);
     -fx-background-radius: 10;
 }

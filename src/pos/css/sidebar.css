@@ -1,76 +1,54 @@
-/* ---------- ROOT ---------- */
 .sidebar-root{
-    -fx-background-color: linear-gradient(to bottom, #1A73E8, #00B6D4);
+    -fx-background-color: linear-gradient(to bottom, #7C3AED, #A855F7);
     -fx-font-family: "Inter", "Segoe UI", Arial, sans-serif;
 }
 
-/* ---------- PROFILE HEADER ---------- */
-.profile-wrap{
-    -fx-padding: 12 0 16 0;
-    -fx-alignment: CENTER;
-}
+.profile-wrap{ -fx-padding: 10 0 0 0; }
 
 .avatar-ring{
     -fx-background-color: rgba(255,255,255,0.22);
     -fx-background-radius: 999;
-    -fx-padding: 10;
+    -fx-padding: 8;
 }
 
-/* ---------- NAME / ROLE ---------- */
 .profile-name{
     -fx-text-fill: white;
-    -fx-font-size: 15px;
+    -fx-font-size: 14px;
     -fx-font-weight: 900;
 }
 .profile-role{
-    -fx-text-fill: rgba(255,255,255,0.85);
+    -fx-text-fill: rgba(255,255,255,0.88);
     -fx-font-size: 12px;
     -fx-font-weight: 700;
 }
 
-/* ---------- DIVIDER ---------- */
 .divider-line{
     -fx-stroke: rgba(255,255,255,0.35);
-    -fx-stroke-width: 1;
-    -fx-opacity: 0.7;
+    -fx-stroke-width: 0.8;
 }
 
-/* ---------- MENU WRAP ---------- */
-.menu-wrap{
-    -fx-padding: 8 0 0 0;
-}
-
-/* ---------- MENU BUTTONS ---------- */
 .menu-btn{
-    -fx-background-color: rgba(255,255,255,0.18);
+    -fx-background-color: rgba(255,255,255,0.14);
     -fx-text-fill: white;
     -fx-font-size: 14px;
     -fx-font-weight: 800;
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 0 16 0 18;
+    -fx-padding: 0 14 0 16;
     -fx-background-radius: 12;
     -fx-cursor: hand;
-    -fx-spacing: 8;
 }
 .menu-btn:hover{
-    -fx-background-color: rgba(255,255,255,0.28);
+    -fx-background-color: rgba(255,255,255,0.22);
 }
 
-/* ---------- ACTIVE MENU ---------- */
 .menu-btn-active{
     -fx-background-color: white;
-    -fx-text-fill: #1A73E8;
+    -fx-text-fill: #7C3AED;
 }
-.menu-btn-active .image-view{
-    -fx-opacity: 0.95;
-}
+.menu-btn-active .image-view{ -fx-opacity: 0.95; }
 
-/* ---------- ICON SPACING ---------- */
-.menu-btn .image-view{
-    -fx-translate-x: -4;
-}
+.menu-btn .image-view{ -fx-translate-x: -4; }
 
-/* ---------- LOGOUT BUTTON ---------- */
 .logout-btn{
     -fx-background-color: rgba(0,0,0,0.18);
     -fx-text-fill: white;
@@ -83,14 +61,6 @@
     -fx-background-color: rgba(0,0,0,0.26);
 }
 
-/* ---------- GENERAL ---------- */
-.image-view{
-    -fx-smooth: true;
-}
-Button{
-    -fx-min-height: 44px;
-    -fx-max-width: Infinity;
-}
-VBox{
-    -fx-max-width: Infinity;
-}
+.image-view{ -fx-smooth: true; }
+Button{ -fx-min-height: 44px; -fx-max-width: Infinity; }
+VBox{ -fx-max-width: Infinity; }
