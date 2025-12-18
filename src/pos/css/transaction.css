@@ -139,3 +139,71 @@
     -fx-cursor: hand;
 }
 .table-action-remove:hover{ -fx-background-color: rgba(17,24,39,0.10); }
+
+.product-scroll{
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.product-grid{
+    -fx-padding: 4;
+}
+
+.p-card{
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(17,24,39,0.08);
+    -fx-border-radius: 14;
+    -fx-padding: 10;
+    -fx-pref-width: 200;
+    -fx-effect: dropshadow(gaussian, rgba(17,24,39,0.10), 16, 0.16, 0, 4);
+    -fx-cursor: hand;
+}
+.p-card:hover{
+    -fx-border-color: rgba(124,58,237,0.35);
+    -fx-effect: dropshadow(gaussian, rgba(124,58,237,0.18), 18, 0.18, 0, 6);
+}
+
+.p-img{
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+}
+
+.p-name{
+    -fx-font-weight: 900;
+    -fx-text-fill: #111827;
+    -fx-font-size: 13px;
+}
+
+.p-price{
+    -fx-text-fill: #7C3AED;
+    -fx-font-weight: 900;
+    -fx-font-size: 15px;
+}
+
+.p-meta{
+    -fx-text-fill: rgba(17,24,39,0.65);
+    -fx-font-weight: 700;
+    -fx-font-size: 11px;
+}
+
+.p-add{
+    -fx-background-color: #7C3AED;
+    -fx-text-fill: white;
+    -fx-font-weight: 900;
+    -fx-background-radius: 10;
+    -fx-padding: 8 10 8 10;
+}
+.p-add:hover{ -fx-background-color: #6D28D9; }
+.p-add:disabled{
+    -fx-background-color: rgba(17,24,39,0.12);
+    -fx-text-fill: rgba(17,24,39,0.45);
+}
+
+.p-badge-out{
+    -fx-background-color: rgba(239,68,68,0.14);
+    -fx-text-fill: #EF4444;
+    -fx-font-weight: 900;
+    -fx-padding: 4 8 4 8;
+    -fx-background-radius: 999;
+}

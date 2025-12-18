@@ -12,34 +12,34 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import pos.model.DBconnection;
 import pos.model.CartItem;
 import pos.util.AlertUtil;
 
+
+import java.io.File;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+
+
 public class TransactionController implements Initializable {
 
     @FXML
     private TextField txtSearch;
 
-    @FXML
-    private TableView<ProductRow> productTable;
-    @FXML
-    private TableColumn<ProductRow, Integer> pIdCol;
-    @FXML
-    private TableColumn<ProductRow, String> pNameCol;
-    @FXML
-    private TableColumn<ProductRow, BigDecimal> pPriceCol;
-    @FXML
-    private TableColumn<ProductRow, BigDecimal> pDiscountCol;
-    @FXML
-    private TableColumn<ProductRow, Integer> pStockCol;
-    @FXML
-    private TableColumn<ProductRow, String> pTypeCol;
-    @FXML
-    private TableColumn<ProductRow, Void> pActionCol;
+//    private TableView<ProductRow> productTable;
+//    private TableColumn<ProductRow, Integer> pIdCol;
+//    private TableColumn<ProductRow, String> pNameCol;
+//    private TableColumn<ProductRow, BigDecimal> pPriceCol;
+//    private TableColumn<ProductRow, BigDecimal> pDiscountCol;
+//    private TableColumn<ProductRow, Integer> pStockCol;
+//    private TableColumn<ProductRow, String> pTypeCol;
+//    private TableColumn<ProductRow, Void> pActionCol;
 
     @FXML private TableView<CartItem> cartTable;
     @FXML private TableColumn<CartItem, String> cNameCol;
@@ -59,18 +59,24 @@ public class TransactionController implements Initializable {
 
     private final ObservableList<ProductRow> products = FXCollections.observableArrayList();
     private final ObservableList<CartItem> cartItems = FXCollections.observableArrayList();
+    @FXML
+    private AnchorPane transactionBody;
+    @FXML
+    private TilePane productGrid;
+    
+    private final List<ProductRow> allProducts = new ArrayList<>();
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         conn = DBconnection.getConnection();
 
         // products table
-        pIdCol.setCellValueFactory(new PropertyValueFactory<>("id"));
-        pNameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
-        pPriceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
-        pDiscountCol.setCellValueFactory(new PropertyValueFactory<>("discountPercent"));
-        pStockCol.setCellValueFactory(new PropertyValueFactory<>("stock"));
-        pTypeCol.setCellValueFactory(new PropertyValueFactory<>("type"));
+//        pIdCol.setCellValueFactory(new PropertyValueFactory<>("id"));
+//        pNameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
+//        pPriceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
+//        pDiscountCol.setCellValueFactory(new PropertyValueFactory<>("discountPercent"));
+//        pStockCol.setCellValueFactory(new PropertyValueFactory<>("stock"));
+//        pTypeCol.setCellValueFactory(new PropertyValueFactory<>("type"));
 
         // cart table
         cNameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
@@ -79,25 +85,25 @@ public class TransactionController implements Initializable {
         cDiscCol.setCellValueFactory(new PropertyValueFactory<>("discountPercent"));
         cSubCol.setCellValueFactory(new PropertyValueFactory<>("lineTotal"));
 
-        productTable.setItems(products);
-        cartTable.setItems(cartItems);
-        
-                // Keep action columns tight
-        pActionCol.setMaxWidth(90);
-        pActionCol.setMinWidth(80);
-        cRemoveCol.setMaxWidth(110);
-        cRemoveCol.setMinWidth(90);
+//        productTable.setItems(products);
+//        cartTable.setItems(cartItems);
+//        
+//                // Keep action columns tight
+//        pActionCol.setMaxWidth(90);
+//        pActionCol.setMinWidth(80);
+//        cRemoveCol.setMaxWidth(110);
+//        cRemoveCol.setMinWidth(90);
+//
+//        // Optional: align numeric columns right (cleaner)
+//        String right = "-fx-alignment: CENTER-RIGHT;";
+//        pPriceCol.setStyle(right);
+//        pDiscountCol.setStyle(right);
+//        pStockCol.setStyle(right);
 
-        // Optional: align numeric columns right (cleaner)
-        String right = "-fx-alignment: CENTER-RIGHT;";
-        pPriceCol.setStyle(right);
-        pDiscountCol.setStyle(right);
-        pStockCol.setStyle(right);
-
-        cQtyCol.setStyle("-fx-alignment: CENTER;");
-        cPriceCol.setStyle(right);
-        cDiscCol.setStyle(right);
-        cSubCol.setStyle(right);
+//        cQtyCol.setStyle("-fx-alignment: CENTER;");
+//        cPriceCol.setStyle(right);
+//        cDiscCol.setStyle(right);
+//        cSubCol.setStyle(right);
 
 
         // product action button
@@ -117,22 +123,22 @@ public class TransactionController implements Initializable {
 //                setGraphic(empty ? null : btn);
 //            }
 //        });
-            pActionCol.setCellFactory(col -> new TableCell<>() {
-                private final Button btn = new Button("Add");
-                {
-                    btn.getStyleClass().add("table-action-add");  // ✅
-                    btn.setOnAction(e -> {
-                        ProductRow p = getTableView().getItems().get(getIndex());
-                        Integer qty = askQuantity(p.getName());
-                        if (qty == null) return;
-                        addProductToCartFlow(p, qty);
-                    });
-                }
-                @Override protected void updateItem(Void item, boolean empty) {
-                    super.updateItem(item, empty);
-                    setGraphic(empty ? null : btn);
-                }
-            });
+//            pActionCol.setCellFactory(col -> new TableCell<>() {
+//                private final Button btn = new Button("Add");
+//                {
+//                    btn.getStyleClass().add("table-action-add");  // ✅
+//                    btn.setOnAction(e -> {
+//                        ProductRow p = getTableView().getItems().get(getIndex());
+//                        Integer qty = askQuantity(p.getName());
+//                        if (qty == null) return;
+//                        addProductToCartFlow(p, qty);
+//                    });
+//                }
+//                @Override protected void updateItem(Void item, boolean empty) {
+//                    super.updateItem(item, empty);
+//                    setGraphic(empty ? null : btn);
+//                }
+//            });
 
 
         // cart remove button
@@ -171,18 +177,18 @@ cRemoveCol.setCellFactory(col -> new TableCell<>() {
 
 
         // double click product to add
-            productTable.setRowFactory(tv -> {
-                TableRow<ProductRow> row = new TableRow<>();
-                row.setOnMouseClicked(e -> {
-                    if (e.getClickCount() == 2 && !row.isEmpty()) {
-                        ProductRow p = row.getItem();
-                        Integer qty = askQuantity(p.getName());
-                        if (qty == null) return;
-                        addProductToCartFlow(p, qty);
-                    }
-                });
-                return row;
-            });
+//            productTable.setRowFactory(tv -> {
+//                TableRow<ProductRow> row = new TableRow<>();
+//                row.setOnMouseClicked(e -> {
+//                    if (e.getClickCount() == 2 && !row.isEmpty()) {
+//                        ProductRow p = row.getItem();
+//                        Integer qty = askQuantity(p.getName());
+//                        if (qty == null) return;
+//                        addProductToCartFlow(p, qty);
+//                    }
+//                });
+//                return row;
+//            });
 
 
         loadProducts();
@@ -190,37 +196,75 @@ cRemoveCol.setCellFactory(col -> new TableCell<>() {
         updateTotalAndChange();
     }
 
-    // -----------------------
-    // LOADERS
-    // -----------------------
+//    private void loadProducts() {
+//        products.clear();
+//
+//        // Detect bundle using EXISTS on ProductBundle
+//        String sql =
+//            "SELECT p.id, p.name, p.price, p.discountPercent, p.currentStock, p.productType, " +
+//            "EXISTS(SELECT 1 FROM productbundle b WHERE b.bundleProductId = p.id) AS isBundle " +
+//            "FROM product p WHERE p.isActive=1 ORDER BY p.name";
+//
+//        try (PreparedStatement ps = conn.prepareStatement(sql);
+//             ResultSet rs = ps.executeQuery()) {
+//
+//            while (rs.next()) {
+//                products.add(new ProductRow(
+//                    rs.getInt("id"),
+//                    rs.getString("name"),
+//                    rs.getBigDecimal("price"),
+//                    rs.getBigDecimal("discountPercent"),
+//                    rs.getInt("currentStock"),
+//                    rs.getString("productType"),
+//                    rs.getInt("isBundle") == 1
+//                ));
+//            }
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//            AlertUtil.error("DB Error", "Failed to load products.");
+//        }
+//    }
+    
     private void loadProducts() {
-        products.clear();
+        allProducts.clear();
 
-        // Detect bundle using EXISTS on ProductBundle
-        String sql =
+//        String sql =
+//            "SELECT p.id, p.name, p.price, p.discountPercent, p.currentStock, p.productType, " +
+//            "p.image, " +
+//            "EXISTS(SELECT 1 FROM productbundle b WHERE b.bundleProductId = p.id) AS isBundle " +
+//            "FROM product p WHERE p.isActive=1 ORDER BY p.name";
+
+         String sql =
             "SELECT p.id, p.name, p.price, p.discountPercent, p.currentStock, p.productType, " +
+            "p.image AS imagePath, " +
             "EXISTS(SELECT 1 FROM productbundle b WHERE b.bundleProductId = p.id) AS isBundle " +
             "FROM product p WHERE p.isActive=1 ORDER BY p.name";
+
 
         try (PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                products.add(new ProductRow(
+                allProducts.add(new ProductRow(
                     rs.getInt("id"),
                     rs.getString("name"),
                     rs.getBigDecimal("price"),
                     rs.getBigDecimal("discountPercent"),
                     rs.getInt("currentStock"),
                     rs.getString("productType"),
-                    rs.getInt("isBundle") == 1
+                    rs.getInt("isBundle") == 1,
+                    rs.getString("imagePath")
                 ));
             }
+
+            renderProductCards(allProducts);
+
         } catch (Exception e) {
             e.printStackTrace();
             AlertUtil.error("DB Error", "Failed to load products.");
         }
     }
+
 
     private void loadCustomers() {
         ObservableList<CustomerRow> list = FXCollections.observableArrayList();
@@ -247,11 +291,18 @@ cRemoveCol.setCellFactory(col -> new TableCell<>() {
     // -----------------------
     @FXML
     private void searchProducts() {
-        String key = txtSearch.getText().trim().toLowerCase();
-        loadProducts();
-        if (!key.isEmpty()) {
-            products.removeIf(p -> !p.getName().toLowerCase().contains(key));
+         String key = txtSearch.getText().trim().toLowerCase();
+
+        if (key.isEmpty()) {
+            renderProductCards(allProducts);
+            return;
         }
+
+        List<ProductRow> filtered = new ArrayList<>();
+        for (ProductRow p : allProducts) {
+            if (p.getName().toLowerCase().contains(key)) filtered.add(p);
+        }
+        renderProductCards(filtered);
     }
 
     // -----------------------
@@ -777,9 +828,6 @@ cRemoveCol.setCellFactory(col -> new TableCell<>() {
         }
     }
 
-    // -----------------------
-    // INNER MODELS
-    // -----------------------
     public static class ProductRow {
         private final int id;
         private final String name;
@@ -788,8 +836,10 @@ cRemoveCol.setCellFactory(col -> new TableCell<>() {
         private final int stock;
         private final String type;
         private final boolean bundle;
+        private final String imagePath; // ✅
 
-        public ProductRow(int id, String name, BigDecimal price, BigDecimal discountPercent, int stock, String type, boolean bundle) {
+        public ProductRow(int id, String name, BigDecimal price, BigDecimal discountPercent,
+                          int stock, String type, boolean bundle, String imagePath) {
             this.id = id;
             this.name = name;
             this.price = price == null ? BigDecimal.ZERO : price;
@@ -797,7 +847,9 @@ cRemoveCol.setCellFactory(col -> new TableCell<>() {
             this.stock = stock;
             this.type = type;
             this.bundle = bundle;
+            this.imagePath = imagePath;
         }
+
         public int getId() { return id; }
         public String getName() { return name; }
         public BigDecimal getPrice() { return price; }
@@ -805,7 +857,9 @@ cRemoveCol.setCellFactory(col -> new TableCell<>() {
         public int getStock() { return stock; }
         public String getType() { return type; }
         public boolean isBundle() { return bundle; }
+        public String getImagePath() { return imagePath; }
     }
+
 
     public static class CustomerRow {
         public final int id;
@@ -868,5 +922,100 @@ cRemoveCol.setCellFactory(col -> new TableCell<>() {
             return null;
         }
     }
+    
+    private void renderProductCards(List<ProductRow> list) {
+    productGrid.getChildren().clear();
+    for (ProductRow p : list) {
+        productGrid.getChildren().add(buildProductCard(p));
+    }
+}
+
+private VBox buildProductCard(ProductRow p) {
+    VBox card = new VBox(8);
+    card.getStyleClass().add("p-card");
+
+    // image
+    javafx.scene.image.ImageView img = new javafx.scene.image.ImageView();
+    img.getStyleClass().add("p-img");
+    img.setPreserveRatio(false);
+    img.setFitWidth(180);
+    img.setFitHeight(110);
+
+    // Load image if you have it; otherwise placeholder
+//    try {
+//        if (p.getImagePath() != null && !p.getImagePath().isBlank()) {
+//            img.setImage(new javafx.scene.image.Image(p.getImagePath(), true));
+//        } else {
+//            img.setImage(new javafx.scene.image.Image(
+//                Objects.requireNonNull(getClass().getResource("/pos/img/placeholder.png")).toExternalForm()
+//            ));
+//        }
+//    } catch (Exception ex) {
+//        // ignore fallback
+//    }
+
+    try {
+        if (p.getImagePath() != null && !p.getImagePath().isBlank()) {
+            File f = new File(p.getImagePath());
+            if (f.exists()) {
+                img.setImage(new Image(f.toURI().toString(), true)); // ✅ file:///...
+            }
+        }
+
+        if (img.getImage() == null) { // fallback
+            URL u = getClass().getResource("/pos/img/placeholder.png");
+            if (u != null) img.setImage(new Image(u.toExternalForm(), true));
+        }
+    } catch (Exception ex) {
+        // ignore
+    }
+
+    Label name = new Label(p.getName());
+    name.getStyleClass().add("p-name");
+    name.setWrapText(true);
+
+    Label price = new Label("₱ " + p.getPrice().setScale(2, RoundingMode.HALF_UP));
+    price.getStyleClass().add("p-price");
+
+    String metaText = "Stock: " + p.getStock() + "   •   Disc: " + p.getDiscountPercent() + "%";
+    if ("variable".equalsIgnoreCase(p.getType())) metaText += "   •   Variant";
+    if (p.isBundle()) metaText += "   •   Bundle";
+
+    Label meta = new Label(metaText);
+    meta.getStyleClass().add("p-meta");
+    meta.setWrapText(true);
+
+    Button btnAdd = new Button("Add");
+    btnAdd.getStyleClass().add("p-add");
+
+    boolean out = (p.getStock() <= 0 && !p.isBundle());
+    btnAdd.setDisable(out);
+
+    btnAdd.setOnAction(e -> {
+        Integer qty = askQuantity(p.getName());
+        if (qty == null) return;
+        addProductToCartFlow(p, qty);
+    });
+
+    // nice: double click card to add
+    card.setOnMouseClicked(e -> {
+        if (e.getClickCount() == 2) {
+            if (btnAdd.isDisabled()) return;
+            Integer qty = askQuantity(p.getName());
+            if (qty == null) return;
+            addProductToCartFlow(p, qty);
+        }
+    });
+
+    if (out) {
+        Label badge = new Label("OUT OF STOCK");
+        badge.getStyleClass().add("p-badge-out");
+        card.getChildren().addAll(img, badge, name, price, meta, btnAdd);
+    } else {
+        card.getChildren().addAll(img, name, price, meta, btnAdd);
+    }
+
+    return card;
+}
 
 }
